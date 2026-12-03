@@ -18,4 +18,6 @@ jobs:
 
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main'
+        env:
+          haresh_password: ${{ secrets.HARESH_PASSWORD }}
         run: terraform apply -auto-approve
